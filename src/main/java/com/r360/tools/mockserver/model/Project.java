@@ -16,6 +16,8 @@ import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 import javax.validation.constraints.Size;
 
+import org.hibernate.annotations.CreationTimestamp;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 /**
@@ -49,6 +51,7 @@ public class Project implements Serializable {
 	String description;
 
 	@Column(name = "timestamp")
+	@CreationTimestamp
 	Timestamp timestamp;
 
 	

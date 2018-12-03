@@ -1,5 +1,6 @@
 package com.r360.tools.mockserver.controller;
 
+import java.io.IOException;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +15,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.r360.tools.mockserver.model.Project;
+import com.r360.tools.mockserver.model.User;
+import com.r360.tools.mockserver.service.EndpointService;
 import com.r360.tools.mockserver.service.ProjectService;
 import com.r360.tools.mockserver.service.UserService;
 
@@ -23,11 +26,14 @@ public class ProjectController {
 	@Autowired
 	ProjectService projectService;
 	
+	@Autowired
+	EndpointService endpointService;
+	
 
 	@Autowired
-	UserService userService;
+	UserService userService; 
 
-
+/* **********Project Creation********** */
 	@GetMapping(path = "users/{user-id}/projects")
 	public ResponseEntity<List<Project>> getComments(@PathVariable("user-id") String userId) {
 		return new ResponseEntity<>(projectService.findAll(userId), HttpStatus.OK);
@@ -36,7 +42,9 @@ public class ProjectController {
 	
 	@PostMapping(path = "users/{user-id}/projects")
 	public ResponseEntity<Project> createProject(@PathVariable("user-id") String userId, @RequestBody Project project) {
-		project.setUser(userService.findById(userId));
+		User user = userService.findById(userId);
+		System.out.println("user : " + user);
+		project.setUser(user);
 		return new ResponseEntity<>(projectService.save(project), HttpStatus.OK);
 	}
 
@@ -50,6 +58,28 @@ public class ProjectController {
 		projectService.delete(id);
 		return new ResponseEntity<>(HttpStatus.OK);
 	}
-
+	
+	@PostMapping(path = "deploy/{project-id}")
+	public ResponseEntity<String> deploy(@PathVariable("project-id") Long id) {
+		String msg = "";
+		boolean result = false;
+		
+		try {
+			 result = projectService.deployEndpoints(id);
+		} catch (IOException e) {
+			e.printStackTrace();
+			msg = e.getMessage();
+			return new ResponseEntity<>("{\"msg\":\""+msg+"\"}", HttpStatus.OK);
+		}		
+		
+		if(result) {
+			msg = "Project successfully deployed!!";
+		}
+		else {
+			msg = "Project not deployed!!";
+		}
+		
+		return new ResponseEntity<>("{\"msg\":\""+msg+"\"}", HttpStatus.OK);
+	}
 
 }

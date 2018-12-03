@@ -1,4 +1,4 @@
-package com.r360.tools.mockserver.repository;
+package com.r360.tools.mockserver.repository.mysql;
 
 import java.util.List;
 
@@ -14,4 +14,6 @@ public interface ProjectRepository extends PagingAndSortingRepository<Project, L
 //	List<Project> findAll(String userId);
 
 	List<Project> findByUserPhoneOrderByTimestamp(String userId);
+	
+	
 }

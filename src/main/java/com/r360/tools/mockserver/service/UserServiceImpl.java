@@ -5,7 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.r360.tools.mockserver.model.User;
-import com.r360.tools.mockserver.repository.UserRepository;
+import com.r360.tools.mockserver.repository.mysql.UserRepository;
  
 
  

@@ -1,8 +1,6 @@
 /**
  * 
  */
-
-
 	function msgHide() {
 		$("#register-info").hide();	
 		$("#login-info").hide();
@@ -15,29 +13,11 @@
 
 $( document ).ready(function() {
 	
-	
+	msgHide();
 	
 	$("#register-info").hide();
 	$("#login-info").hide();
-/*$("#register").click( function() {
-	var phone = $('input[name=phone]').val();
-	var password = $('input[name=password]').val();
 
-	var data = {"phone": phone  , "password": password };
-	 $.ajax({
-	  type: "POST",
-	  url: "/register-user",
-	  contentType : "application/json",
-	  data: JSON.stringify(data),
-	  success: function(data) { 
- 		  jsonOld = JSON.parse(data);
-		  console.log(jsonOld);
-		  $("#info").html(jsonOld.message);  
-		 },
-	  dataType: 'text'
-	}); 
-});
-*/
 	
 	$("#register-submit").click( function() {
 		console.log('register clicked');
@@ -88,39 +68,11 @@ $( document ).ready(function() {
 			  }
 			  
 			  $("#register-info").show();
-			 /*$("#register-info").hide(3000);*/
-			  /* $("#register-info").hide(4000, function(){
-				 setTimeout(window.location.href="/index.html", 4000);
-				 
-			 });*/
-
-			  //$("#register-info").show();
 			 },
 		  dataType: 'text'
 		}); 
 	});
-	
-	
-	/*$("#login").click( function() {
-		var phone = $('input[name=phone]').val();
-		var password = $('input[name=password]').val();
 
-		var data = {"phone": phone  , "password": password };
-		 $.ajax({
-		  type: "POST",
-		  url: "/login",
-		  contentType : "application/json",
-		  data: JSON.stringify(data),
-		  success: function(data) { 
-	 		  jsonOld = JSON.parse(data);
-			  console.log(jsonOld);
-			  $("#info").html(jsonOld.message);  
-			 },
-		  dataType: 'text'
-		}); 
-	});
-*/
-	
 	
 $("#login-submit").click( function() {
 	console.log('login clicked');
@@ -150,20 +102,17 @@ $("#login-submit").click( function() {
 		  $("#login-info").removeClass();
 		  if(msg.indexOf("Success") != -1){
 			  	console.log("if");
-			  	$("#login-info").addClass("alert alert-success")
+			  	$("#login-info").addClass("alert alert-success");
+			  	console.log("UserID cookie : " + phone);
+			  	 document.cookie = "userId="+ phone;
+					 setTimeout(window.location.href="/project.html", 4000);
+
 		  }
 		  else{
 			  	console.log("else");
 			  $("#login-info").addClass("alert alert-warning")
 		  }
-		  $("#login-info").show();
-		/* $("#login-info").hide(4000, function(){
-			 setTimeout(window.location.href="/index.html", 4000);
-			 
-		 });*/
-		 
-		 
-		  
+		  $("#login-info").show(); 
 		 },
 	  dataType: 'text'
 	 }); 
@@ -176,7 +125,8 @@ $(function() {
 
     $('#login-form-link').click(function(e) {
     	console.log('link');
-    	/*msgHide();removeMsgClass() */
+    	removeMsgClass();
+    	msgHide();
 		$("#login-form").delay(100).fadeIn(100);
  		$("#register-form").fadeOut(100);
 		$('#register-form-link').removeClass('active');
@@ -184,8 +134,9 @@ $(function() {
 		e.preventDefault();
 	});
 	$('#register-form-link').click(function(e) {
-		/*msgHide();
-		removeMsgClass() */
+		removeMsgClass();
+		msgHide();
+		
 		console.log('link');
 		$("#register-form").delay(100).fadeIn(100);
  		$("#login-form").fadeOut(100);

@@ -1,0 +1,6 @@
+group = 'com.r360.tools.mockserver.rest'
+version = '0.0.1-SNAPSHOT'
+
+dependencies {
+	runtime('org.springframework.boot:spring-boot-devtools')
+}
