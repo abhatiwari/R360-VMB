@@ -33,21 +33,22 @@
 
 <!-- Header -->
 <div class="row">
-  <div class="col-sm-12">.col-sm-12</div>
+  <div class="col-sm-12"></div>
 </div>
 <div>
 	<p id="info" class="info"></p>
 	<p id="error" class="error"></p>
 </div>
-<div class="row container" style="border:1px red solid">
-  <div class="col-sm-6" style="border:1px blue solid">	
-                    <div class="vcenter" >
+<div class="row container" >
+  <div class="col-sm-6" >	
+                    <div class="form-horizontal" >
+                    <label> Select Project </label>
                       <select name="project_drop" id="project_drop" class="form-control">
                       </select>
                       </div>
    </div>
-    <div class="col-sm-6 vcenter" style="border:1px green solid">
- Create Project 
+    <div class="col-sm-6 vcenter">
+
   <form id="create_project" method="post" class="form-vertical" >
   	<div class="form-group">
  	<label>Project Name : </label><input type="text" placeholder="Project Name" name="project_name" class="form-control" ><br>

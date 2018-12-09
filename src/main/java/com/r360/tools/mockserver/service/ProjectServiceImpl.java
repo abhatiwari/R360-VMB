@@ -50,6 +50,11 @@ public class ProjectServiceImpl implements ProjectService {
 			
 		}
 		
+		if(result) {
+			project.setDeployed(true);
+			projectRepository.save(project);
+		}
+		
 		return result;
 	}
 	/*
@@ -183,8 +188,8 @@ private File createSource(Endpoint endpoint, String userId) throws IOException {
          		"import org.springframework.web.bind.annotation.PostMapping;\n" + 
          		"import org.springframework.web.bind.annotation.PutMapping;\n" + 
          		"import org.springframework.web.bind.annotation.RequestBody;\n" + 
-         		"import org.springframework.web.bind.annotation.RestController;\n" + 
-         		"\n" + 
+         		"import org.springframework.web.bind.annotation.RestController;\n" +
+         		"import org.springframework.web.bind.annotation.CrossOrigin;" + 
          		"import com.r360.tools.mockserver.rest.Response;\n" + 
          		"import com.r360.tools.mockserver.rest.ResponseService;"
          		+         		"@RestController\n" 
@@ -195,10 +200,13 @@ private File createSource(Endpoint endpoint, String userId) throws IOException {
          		
          		"private static final String endpointId = \"" + endpoint.getId() + "\";"+ 
          		//"private static final String endpointName = \"" + endpoint.getEndPointName() + "\";"+ 
+         		"@CrossOrigin"+
 
          		 "\r\n" + method + "(path = \""+ userId +".e"+ endpoint.getUrl()  + "\")\r\n" +
-         				"public ResponseEntity<Response> getResponse() { " +
-         				"return new ResponseEntity<Response>(responseService.findActiveResponse(endpointId, true), HttpStatus.OK);"
+         				//"public ResponseEntity<Response> getResponse() { " +
+         				"public ResponseEntity<String> getResponse() { " +
+         				"Response resp = responseService.findActiveResponse(endpointId, true);"+
+         				"return new ResponseEntity<String>(resp.getMessage(), HttpStatus.OK);"
          				+ "	}"
          				+ "}";
   
@@ -210,7 +218,7 @@ private File createSource(Endpoint endpoint, String userId) throws IOException {
     
 	}
 
-private void buildAndDeploy(String warName) {
+/*private void buildAndDeploy(String warName) {
 	
    	 
 		try {
@@ -226,26 +234,26 @@ private void buildAndDeploy(String warName) {
 		if(returnValue==0) {
    		   System.out.println("User Endpoints successfully deployed !!");
    		   
-   		   /*ProcessBuilder pb1 = new ProcessBuilder("gradle", "tasks");
+   		   ProcessBuilder pb1 = new ProcessBuilder("gradle", "tasks");
    		   pb1.directory(new File("userendpoints"));
    		   Process p2 = pb.start();
    		p1.waitFor();
 		 returnValue = p1.exitValue();
 		 if(returnValue==0) {
 			 System.out.println("Application restarted ");
-		 }*/
+		 }
    		   
    		 //  Files.copy(new Path("template/"+warName+".war"), "");
    		//Path source  = Paths.get(warName+".war");
    		//Path target = Paths.get("F:\\Abha\\tomcat7\\webapps\\"+warName+".war");
-/*
+
    		try {
    		    Files.copy(source, target, StandardCopyOption.REPLACE_EXISTING);
    		} catch(FileAlreadyExistsException fae) {
    		    fae.printStackTrace();
    		} catch (IOException e) {
    		    e.printStackTrace();
-   		}*/
+   		}
    		   
    	   }
 
@@ -255,7 +263,7 @@ private void buildAndDeploy(String warName) {
     
     
     
-}
+}*/
 
 
 }

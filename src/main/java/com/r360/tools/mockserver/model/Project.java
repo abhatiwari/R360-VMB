@@ -53,6 +53,9 @@ public class Project implements Serializable {
 	@Column(name = "timestamp")
 	@CreationTimestamp
 	Timestamp timestamp;
+	
+	@Column(name = "deployed")
+	Boolean deployed;
 
 	
 	/* Setters and Getters */
@@ -95,6 +98,14 @@ public class Project implements Serializable {
 
 	public void setTimestamp(Timestamp timestamp) {
 		this.timestamp = timestamp;
+	}
+
+	public Boolean getDeployed() {
+		return deployed;
+	}
+
+	public void setDeployed(Boolean deployed) {
+		this.deployed = deployed;
 	}
 
 	/*

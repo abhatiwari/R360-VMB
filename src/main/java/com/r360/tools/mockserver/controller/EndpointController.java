@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.r360.tools.mockserver.model.Endpoint;
-import com.r360.tools.mockserver.model.Project;
 import com.r360.tools.mockserver.service.EndpointService;
 import com.r360.tools.mockserver.service.ProjectService;
 

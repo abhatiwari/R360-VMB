@@ -21,6 +21,40 @@ function getCookie(cname) {
 	    return "";
 	}
 
+
+$(document).on("click", ".open-Edit", function () {
+    var endpointId = $(this).data('id');
+    var endpointName = $(this).data('ename');
+    var url = $(this).data('url');
+    var headers = $(this).data('headers');
+    var jsonBody = $(this).data('json');
+    console.log("jsonBody >>>> "+ jsonBody);
+    
+    $(".modal-body #modal_endpointId").val( endpointId );
+    $(".modal-body #modal_endpointName").val( endpointName );
+    $(".modal-body #modal_url").val( url );
+    $(".modal-body #modal_headers").val( headers );
+    $(".modal-body #modal_jsonBody").val( JSON.stringify(jsonBody) );
+
+});
+
+$(document).on("click", ".run-Enpoint", function () {
+    var endpointId = $(this).data('id');
+    var endpointName = $(this).data('ename');
+    var url = $(this).data('url');
+    var headers = $(this).data('headers');
+    var jsonBody = $(this).data('json');
+    console.log("jsonBody >>>> "+ jsonBody);
+    
+    $(".modal-body #run_endpointId").val( endpointId );
+    $(".modal-body #run_endpointName").val( endpointName );
+    $(".modal-body #run_url").val( url );
+    $(".modal-body #run_headers").val( headers );
+    $(".modal-body #run_jsonBody").val( JSON.stringify(jsonBody) );
+
+});
+
+
 $( document ).ready(function() {
 	 var projectId = getCookie("projectId");
 	 var userId = getCookie("userId");
@@ -32,12 +66,16 @@ $( document ).ready(function() {
 	  contentType : "application/json",
 	  success: function(data) {
 		  $.each(data, function(i, endpoint) {
+			  //console.log(endpoint);
 			    $('<tr>').html(
 			        "<td>" + endpoint.endPointName + "</td>" +
 			        "<td>" + endpoint.url + "</td>" +
 			        "<td>" + endpoint.headers + "</td>" +
-			        "<td><p data-placement='top' data-toggle='tooltip' title='View'><button class='btn btn-primary btn-xs' data-title='View' data-toggle='modal' data-target='#view' onclick='viewEndpointDetails("+endpoint.id+")'><span class='glyphicon glyphicon-eye-open'></span></button></p></td>" +
-			        "<td><p data-placement='top' data-toggle='tooltip' title='Edit'><button class='btn btn-primary btn-xs' data-title='View' data-toggle='modal' data-target='#view' onclick='editEndpointDetails("+endpoint.id+")'><span class='glyphicon glyphicon-edit'></span></button></p></td>").appendTo('#endpoints > tbody');
+			        "<td><p data-placement='top' data-toggle='tooltip' title='View'><button class='btn btn-primary btn-xs' data-id='"+endpoint.id+"' data-toggle='modal' data-target='#view' onclick='viewEndpointDetails("+endpoint.id+")'><span class='glyphicon glyphicon-eye-open'></span></button></p></td>" +
+			        "<td><p data-placement='top' data-toggle='tooltip' title='Edit'><button class='open-Edit btn btn-primary btn-xs' data-id='"+endpoint.id+"' data-toggle='modal' data-target='#modalEdit' data-ename='"+endpoint.endPointName+"' data-url='"+endpoint.url+"' data-headers='"+ endpoint.headers +"' data-json='"+endpoint.jsonBody+"'><span class='glyphicon glyphicon-edit'></span></button></p></td>" +
+			        "<td><p data-placement='top' data-toggle='tooltip' title='Run'><button class='run-Enpoint btn btn-primary btn-xs' data-id='"+endpoint.id+"' data-toggle='modal' data-target='#runModal' data-ename='"+endpoint.endPointName+"' data-url='"+endpoint.url+"' data-headers='"+ endpoint.headers +"' data-json='"+endpoint.jsonBody+"' name='run_endpoint' ><span class='glyphicon glyphicon-play'></span></button></p></td>" +
+			        "<td><p data-placement='top' data-toggle='tooltip' title='Delete'><button class='btn btn-primary btn-xs' data-id='"+endpoint.id+"' data-toggle='modal' data-target='#view' onclick='deleteEndpoint("+endpoint.id+")'><span class='glyphicon glyphicon-trash'></span></button></p></td>").appendTo('#endpoints > tbody');
+		//onclick='runEndpoint("+endpoint.id+", "+endpoint.endPointName+", "+ endpoint.url+", "+ endpoint.headers+", "+endpoint.jsonBody+")'
 			});
 		 },
 	  error: function(error) {
@@ -45,6 +83,10 @@ $( document ).ready(function() {
 	  },
 	  dataType: 'json'
 	}); 
+	  
+	  
+	  
+	  
 
 
 //**********************Fetch Endpoint and show in table***************************
@@ -72,11 +114,12 @@ $("#createProjectEndpoint").click( function() {
 			        "<td>" + data.endPointName + "</td>" +
 			        "<td>" + data.url + "</td>" +
 			        "<td>" + data.headers + "</td>" +
-			        "<td><p data-placement='top' data-toggle='tooltip' title='View'><button class='btn btn-primary btn-xs' data-title='View' data-toggle='modal' data-target='#view' onclick='viewEndpointDetails("+data.id+")'><span class='glyphicon glyphicon-eye-open'></span></button></p></td>" +
-			        "<td><p data-placement='top' data-toggle='tooltip' title='Edit'><button class='btn btn-primary btn-xs' data-title='Edit' data-toggle='modal' data-target='#view' onclick='editEndpointDetails("+data.id+", "+data.endPointName+", "+ data.url+", "+ data.headers+", "+data.jsonBody+")'><span class='glyphicon glyphicon-edit'></span></button></p></td>" +
-			        "<td><p data-placement='top' data-toggle='tooltip' title='Delete'><button class='btn btn-primary btn-xs' data-title='Delete' data-toggle='modal' data-target='#view' onclick='deleteEndpoint("+data.id+")'><span class='glyphicon glyphicon-trash'></span></button></p></td>").appendTo('#endpoints > tbody');
+			        "<td><p data-placement='top' data-toggle='tooltip' title='View'><button class='btn btn-primary btn-xs' data-id='"+data.id+"' data-title='View' data-toggle='modal' data-target='#view' onclick='viewEndpointDetails("+data.id+")'><span class='glyphicon glyphicon-eye-open'></span></button></p></td>" +
+			        "<td><p data-placement='top' data-toggle='tooltip' title='Edit'><button class='open-Edit btn btn-primary btn-xs' data-id='"+data.id+"' data-title='Edit' data-toggle='modal' data-target='#view' ><span class='glyphicon glyphicon-edit'></span></button></p></td>" +
+			        "<td><p data-placement='top' data-toggle='tooltip' title='Run'><button class='btn btn-primary btn-xs' data-id='"+data.id+"' data-title='Run' data-toggle='modal' data-target='#view' name='run_endpoint' onclick='runEndpoint("+data.id+", "+data.endPointName+", "+ data.url+", "+ data.headers+", "+data.jsonBody+")'><span class='glyphicon glyphicon-play'></span></button></p></td>" +
+			        "<td><p data-placement='top' data-toggle='tooltip' title='Delete'><button class='btn btn-primary btn-xs' data-id='"+data.id+"' data-title='Delete' data-toggle='modal' data-target='#view' onclick='deleteEndpoint("+data.id+")'><span class='glyphicon glyphicon-trash'></span></button></p></td>").appendTo('#endpoints > tbody');
 		
-			//});
+			//}); //onclick='editEndpointDetails("+data.id+", "+data.endPointName+", "+ data.url+", "+ data.headers+", "+data.jsonBody+")'
 	  },
 	  dataType: 'json'
 	}); 
@@ -89,18 +132,27 @@ $("#deployProject").click( function() {
 		  url: "deploy/"+projectId,
 		  contentType : "application/json",
 		  success: function(data) {
-			 console.log("deployed result : " + data);
+			  var result = JSON.parse(data);
+			 console.log("deployed result : " + result.msg);
+			 
+			 	$('#endpoints tr').each(function (index, tr) {
+				    var cols = [];
+
+				    console.log("tr :::: " + tr);
+				    //get td of each row and insert it into cols array
+				    $(this).find("button[name='run_endpoint']:disabled").each(function (colIndex, c) {
+				    	$(c).removeAttr("disabled");
+				    });
+
+				  });
+
+			 
 			 },
 		  error: function(error) {
 			  console.log("error:: "+ error);
 		  },
 		  dataType: 'text'
 		}); 
-});
-
-
-$('#edit').on('show.bs.modal',function(){
-    $("#selected_groupname").val('Hello...How are you?');
 });
 
 });
@@ -111,6 +163,39 @@ function viewEndpointDetails(endpointId){
 	document.cookie = "endpointId="+ endpointId;
 	location.href="responses.html";
 }
+
+
+function runEndpoint() {
+	
+console.log("run method called");
+var projectId = getCookie("projectId");
+var userId = getCookie("userId");
+	
+	//var endpointId = $("input[name=run_endpointId]").val();
+	//var endpointName = $("input[name=run_endpointName]").val();
+	
+	var path = $("input[name=run_url]").val();
+	
+	var url = generateURL(path);
+	var methodType = $("textarea#run_headers").val().split("=")[1];
+	//var modal_jsonBody = $("textarea#modal_jsonBody").val();
+	console.log("methodType : " + methodType );
+
+	 $.ajax({
+	  type: methodType,
+	  url: url,
+	  contentType : "application/json",
+	 // data: JSON.stringify(data),
+	  success: function(resp) { 
+		  console.log(" run response : " + JSON.stringify(resp));
+		  $("#run_response").val(JSON.stringify(resp));
+		  
+	  },
+	  dataType: 'text'
+	}); 
+		
+}
+
 
 
 function editEndpointDetails(endpointId, endpointName, endpointUrl, endpointHeaders, jsonBody){
@@ -127,11 +212,11 @@ function editEndpointDetails(endpointId, endpointName, endpointUrl, endpointHead
 	$(".modal-body textarea#modal_headers").val(endpointHeaders);
 	$(".modal-body textarea#modal_jsonBody").val(jsonBody);
 
-	$("#editModal").click();
+	//$("#editModal").click();
 	
-
+	$("#edit").modal("show");
 	
-	console.log(">>>" + $(".modal_endpointId").val());
+	//console.log(">>>" + $("#modal_endpointId").val());
 }
 
 
@@ -142,23 +227,19 @@ function updateEndpointDetails(){
 	var endpointName = $("input[name=modal_endpointName]").val();
 	var projectId = getCookie("projectId");
 	var url = $("input[name=modal_url]").val();
-	var modal_headers = $("textarear#modal_headers").val();
-	var modal_jsonBody = $("textarear#modal_jsonBody").val();
+	var modal_headers = $("textarea#modal_headers").val();
+	var modal_jsonBody = $("textarea#modal_jsonBody").val();
 	
 	var data = {"id":endpointId, "endPointName": endpointName,"url":url,"headers":modal_headers ,"jsonBody": modal_jsonBody, "project": projectId };
+	console.log("Data : " + JSON.stringify(data ));
+	
 	 $.ajax({
 	  type: "POST",
 	  url: "project/"+ projectId +"/endpoint",
 	  contentType : "application/json",
 	  data: JSON.stringify(data),
-	  success: function(data) { 
-			    $('<tr>').html(
-			        "<td>" + data.endPointName + "</td>" +
-			        "<td>" + data.url + "</td>" +
-			        "<td>" + data.headers + "</td>" +
-			        "<td><p data-placement='top' data-toggle='tooltip' title='View'><button class='btn btn-primary btn-xs' data-title='View' data-toggle='modal' data-target='#view' onclick='viewEndpointDetails("+data.id+")'><span class='glyphicon glyphicon-eye-open'></span></button></p></td>" +
-			        "<td><p data-placement='top' data-toggle='tooltip' title='Edit'><button class='btn btn-primary btn-xs' data-title='Edit' data-toggle='modal' data-target='#view' onclick='editEndpointDetails("+data.id+", "+data.endPointName+", "+ data.url+", "+ data.headers+")'><span class='glyphicon glyphicon-edit'></span></button></p></td>" +
-			        "<td><p data-placement='top' data-toggle='tooltip' title='Delete'><button class='btn btn-primary btn-xs' data-title='Delete' data-toggle='modal' data-target='#view' onclick='deleteEndpoint("+data.id+")'><span class='glyphicon glyphicon-trash'></span></button></p></td>").appendTo('#endpoints > tbody');
+	  success: function(resp) { 
+		  console.log(" update response : " + JSON.stringify(resp));
 	  },
 	  dataType: 'json'
 	}); 
@@ -169,4 +250,12 @@ function updateEndpointDetails(){
 function deleteEndpoint(endpointId){
 	//document.cookie = "endpointId="+ endpointId;
 	//location.href="responses.html";
+}
+
+function generateURL(path){
+	
+	var userId = getCookie("userId");
+	//var url = ""localhost:8888/971125386.e/get/equal/
+	var url = "http://localhost:8888/"+ userId + ".e"+ path;
+	return url;
 }

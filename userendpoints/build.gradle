@@ -1,6 +1,22 @@
 group = 'com.r360.tools.mockserver.rest'
 version = '0.0.1-SNAPSHOT'
 
+configurations {
+    dev
+}
+
 dependencies {
-	runtime('org.springframework.boot:spring-boot-devtools')
+	dev('org.springframework.boot:spring-boot-devtools')
+}
+
+
+bootRun {
+    // Use Spring Boot DevTool only when we run Gradle bootRun task
+    classpath = sourceSets.main.runtimeClasspath + configurations.dev
+   // mainClassName = 'org.baeldung.DemoApplication'
+    
+}
+
+springBoot {
+    mainClassName = 'com.r360.tools.mockserver.rest.MockServerApplication'
 }
