@@ -4,25 +4,12 @@
  * 
  */
 
-function getCookie(cname) {
-	    var name = cname + "=";
-	    console.log(document.cookie);
-	    var decodedCookie = decodeURIComponent(document.cookie);
-	    var ca = decodedCookie.split(';');
-	    for(var i = 0; i <ca.length; i++) {
-	        var c = ca[i];
-	        while (c.charAt(0) == ' ') {
-	            c = c.substring(1);
-	        }
-	        if (c.indexOf(name) == 0) {
-	            return c.substring(name.length, c.length);
-	        }
-	    }
-	    return "";
-	}
+
 
 $( document ).ready(function() {
-	 var userId = getCookie("userId");
+	
+	setProjectsList();
+	/* var userId = getCookie("userId");
 	 var projectId = getCookie("projectId");
 
 	 $('input[name=projectId]').val(projectId);
@@ -36,15 +23,20 @@ $( document ).ready(function() {
 		  contentType : "application/json",
 		  //data: JSON.stringify(data),
 		  success: function(data) {
-			  console.log(data);
-			  $('#project_drop').empty()
-				$('#project_drop').append('<option value=""> Select Project </option>');
+			  console.log(data.length);
+			 //$('#projects').empty();
+				//$('#project_drop').append('<option value=""> Select Project </option>');
+			 // var projects = $('#projects');
+				//console.log('projects : ' + projects);
+				
 				for (var i=0;  i<data.length ; i++){
-					$('#project_drop').append('<option value='+ data[i].id+'  id='+ data[i].id+'>'+ data[i].name +'</option>');
+					console.log("data :: " + data[i].name);
+					//$('#project_drop').append('<option value='+ data[i].id+'  id='+ data[i].id+'>'+ data[i].name +'</option>');
+					$("#projects").append('<li><a href="#"  onclick="viewProject('+ data[i].id +')">'+ data[i].name +'</a></li>')
 				}
 			 },
 		  dataType: 'json'
-		});	
+		});	*/
 	 
 $("#createProject").click( function() {
 	
@@ -67,12 +59,20 @@ $("#createProject").click( function() {
 	}); 
 });
 
-$("#project_drop").change( function() {
+/*$("#project_drop").change( function() {
 	
 	var projectId = $('#project_drop').val();
 	console.log('projectId' + projectId);
 	
 	 document.cookie = "projectId="+ projectId;	
 	 setTimeout(window.location.href="/endpoint.html", 4000);
+});*/
 });
-});
+/*
+function viewProject(projectId) {
+		console.log('projectId : ' + projectId); 
+	 document.cookie = "projectId="+ projectId;	
+	 setTimeout(window.location.href="/endpoint.html", 4000);
+	
+}
+*/

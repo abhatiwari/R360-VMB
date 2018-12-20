@@ -21,7 +21,7 @@ buildscript {
 	}
 	dependencies {
 		classpath "org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}"
-		classpath('com.github.ksoichiro:gradle-console-reporter:0.5.0')
+		//classpath('com.github.ksoichiro:gradle-console-reporter:0.5.0')
 	}
 }
 
@@ -35,10 +35,10 @@ allprojects {
 	defaultTasks 'bootRun'
 
     apply plugin: 'java'
-   	apply plugin: 'eclipse'
+   	//apply plugin: 'eclipse'
    	apply plugin: "io.spring.dependency-management"
 	apply plugin: 'org.springframework.boot'
-	apply plugin: 'com.github.ksoichiro.console.reporter' 
+	//apply plugin: 'com.github.ksoichiro.console.reporter' 
 	
 	
 		
@@ -49,6 +49,13 @@ allprojects {
         mavenCentral()
             jcenter() 
     }
+    
+    jar {
+    manifest {
+        attributes 'Main-Class': 'com.r360.tools.mockserver.MockServerApplication'
+    }
+    from { configurations.compile.collect { it.isDirectory() ? it : zipTree(it) } }
+	}
     
     dependencies {
 	compile('org.modelmapper:modelmapper:1.1.0')

@@ -11,6 +11,7 @@ public interface EndpointService {
 
 	Endpoint saveEndpoint(Endpoint projectEndpoint);
 	public List<Endpoint> findAll(Long projectId);
+	public void delete(Long id);
 
 
 }

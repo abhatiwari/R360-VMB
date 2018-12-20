@@ -13,6 +13,7 @@ import javax.tools.StandardLocation;
 import javax.tools.ToolProvider;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 
@@ -28,6 +29,9 @@ public class ProjectServiceImpl implements ProjectService {
 	
 	@Autowired
 	EndpointRepository endpointRepository;
+	
+	 @Value("${sub.src.path}")
+	 private String srcPath;
 
 	public Project save(Project project) {
 		Project pro = projectRepository.save(project);
@@ -144,7 +148,7 @@ private File createSource(Endpoint endpoint, String userId) throws IOException {
 		
     	String className = endpoint.getEndPointName() + endpoint.getProject().getId();
     	
-    	 File sourceFolder = new File("userendpoints/src/main/java/com/r360/tools/mockserver/rest");
+    	 File sourceFolder = new File(srcPath+"/src/main/java/com/r360/tools/mockserver/rest");
     	 sourceFolder.mkdirs();
 
     	 File sourceFile = new File(sourceFolder, className+".java");

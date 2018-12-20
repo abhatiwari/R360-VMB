@@ -28,5 +28,8 @@ public class EndpointServiceImpl implements EndpointService {
 		return endpointRepository.findByProjectId(projectId);
 	}
 	
+	public void delete(Long id) {
+		endpointRepository.deleteById(id);
+	}
 
 }
