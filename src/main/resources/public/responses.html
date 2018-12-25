@@ -331,8 +331,7 @@ body {
 				</div>
 				<div class="form-group">
 					<label class="control-label">Response Body : </label>
-					<textarea placeholder="Response Body in Json format" name="message"
-						class="form-control" id="message">  </textarea>
+					<textarea placeholder="Response Body in Json format" name="message" class="form-control" id="message"></textarea>
 				</div>
 				<div class="form-group">
 					<label class="control-label">Active : </label> <input type="checkbox"
@@ -360,8 +359,8 @@ body {
 								<th>Body</th>
 								<th>Active</th>
 								<th>Edit</th>
-<!-- 								<th>Delete</th>
- -->							</thead>
+								<th>Delete</th>
+							</thead>
 							<tbody>
 							</tbody>
 
@@ -406,6 +405,51 @@ body {
   </div>
      <!--  /.modal-dialog  -->
     </div> 
+
+
+
+
+<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog"
+			aria-labelledby="edit" aria-hidden="true">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title" id="Heading">Delete
+							Response </h4>
+						<button type="button" class="close" data-dismiss="modal"
+							aria-hidden="true">
+							<span class="glyphicon glyphicon-remove" aria-hidden="true"></span>
+						</button>
+
+					</div>
+					<div class="modal-body">
+						
+						<div class="alert alert-danger">
+							<span class="glyphicon glyphicon-warning-sign"></span> Are you
+							sure you want to delete this Response?
+						</div>
+						
+						<input type="hidden" name="del_Id" id="del_Id">
+						<label class="form_label"> Response Name </label>
+						<input type="text" class="form-control" name="del_Name" id="del_Name">
+						<label class="form-label"> Response Message </label>
+						<input type="text" class="form-control" name="del_Message" id="del_Message">
+						
+
+					</div>
+					<div class="modal-footer ">
+						<button type="button" class="btn btn-success" id="deleteResponse">
+							<span class="glyphicon glyphicon-ok-sign"></span> Yes
+						</button>
+						<button type="button" class="btn btn-default" data-dismiss="modal">
+							<span class="glyphicon glyphicon-remove"></span> No
+						</button>
+					</div>
+				</div>
+				<!-- /.modal-content -->
+			</div>
+			<!-- /.modal-dialog -->
+		</div>
 
 
 

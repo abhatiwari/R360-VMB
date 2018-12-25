@@ -19,9 +19,10 @@ function getCookie(cname) {
 	    return "";
 	}
 
-function viewProject(projectId, deployed) {
-console.log('projectId : ' + projectId); 
+function viewProject(projectId, projectName ,deployed) {
+//console.log('projectId : ' + projectId); 
  document.cookie = "projectId="+ projectId;	
+ document.cookie = "projectName="+ projectName;	
  document.cookie = "deployed="+deployed;
  setTimeout(window.location.href="/endpoint.html", 4000);
 
@@ -39,8 +40,8 @@ function viewEndpointDetails(endpointId){
 
 function setEndpointInTable(endpoint) {
 	var deployed = getCookie("deployed");
-	var disbaled = "";
-	 if(deployed){
+	var disabled = "";
+	 if(deployed==null){
 		 //$("#deployProject").prop("disabled", false);
 		 disabled = "disabled";
 	}
@@ -73,7 +74,7 @@ function setProjectsList(){
 				for (var i=0;  i<data.length ; i++){
 					console.log("setProjectsList ::: data :: " + data[i].name);
 					//$('#project_drop').append('<option value='+ data[i].id+'  id='+ data[i].id+'>'+ data[i].name +'</option>');
-					$("#projects").append('<li id="project'+data[i].id+'"><a href="#" onclick="viewProject('+ data[i].id +', '+ data[i].deployed +')">'+ data[i].name +'</a></li>');
+					$("#projects").append('<li id="project'+data[i].id+'"><a href="#" onclick="viewProject('+ data[i].id +', \''+ data[i].name +'\','+ data[i].deployed +')">'+ data[i].name +'</a></li>');
 				}
 			 },
 		  dataType: 'json'
@@ -160,15 +161,16 @@ function setResponseList(){
 		  $.each(data, function(i, response) {
 			 // console.log("response name :" + response.name);
 			//  $("#responses").append('<li><a href="#" onclick="viewResponseDetails('+response.id+')">'+ response.name +'</a></li>');
-
 			  
-			  var checked = "";
+			  setResponseInTable(response);
+			  
+			 /* var checked = "";
 			  if(response.active==true){
 				  checked = "checked='checked'";
 			  }
 			  console.log("json parsed::: " + JSON.stringify(response.message));
 			    $('<tr>').html(
-			        "<td>" + response.name + "</td><td>" + response.message + "</td><td><input type='radio' name='radioActive' value='"+ response.id +"' "+ checked+"></td><td><p data-placement='top' data-toggle='tooltip' title='View'><button class='open-Edit btn btn-primary btn-xs' id="+response.id+" data-name='"+response.name+"' data-id='"+ response.id +"' data-message="+ JSON.stringify(response.message) +" data-active='"+response.active+"' data-toggle='modal' data-target='#edit' ><span class='glyphicon glyphicon-edit'></span></button></p></td>").appendTo('#responsesTable > tbody');
+			        "<td>" + response.name + "</td><td>" + response.message + "</td><td><input type='radio' name='radioActive' value='"+ response.id +"' "+ checked+"></td><td><p data-placement='top' data-toggle='tooltip' title='View'><button class='open-Edit btn btn-primary btn-xs' id="+response.id+" data-name='"+response.name+"' data-id='"+ response.id +"' data-message="+ JSON.stringify(response.message) +" data-active='"+response.active+"' data-toggle='modal' data-target='#edit' ><span class='glyphicon glyphicon-edit'></span></button></p></td>").appendTo('#responsesTable > tbody');*/
 			});
 		 },
 	  error: function(error) {
@@ -177,8 +179,16 @@ function setResponseList(){
 	  dataType: 'json'
 	}); 
 	
-	  
-	 // var endpointId = getCookie("endpointId");
-		$("#endpoint"+endpointId).addClass("active");
-		console.log("added active class to endpoint"+endpointId);
 }
+
+
+function setResponseInTable(response) {
+	var checked = "";
+	if(response.active==true){
+		  checked = "checked='checked'";
+	  }
+	 $('<tr>').html(
+		        "<td>" + response.name + "</td><td>" + response.message + "</td><td><input type='radio' name='radioActive' value='"+ response.id +"' "+ checked+"></td><td><p data-placement='top' data-toggle='tooltip' title='View'><button class='open-Edit btn btn-primary btn-xs' id="+response.id+" data-name='"+response.name+"' data-id='"+ response.id +"' data-message="+ JSON.stringify(response.message) +" data-active='"+response.active+"' data-toggle='modal' data-target='#edit' ><span class='glyphicon glyphicon-edit'></span></button></p></td>"
+		         + "<td><p data-placement='top' data-toggle='tooltip' title='Delete'><button class='delete-Response btn btn-primary btn-xs' data-id="+response.id+" data-name='"+response.name+"' data-message="+ JSON.stringify(response.message) +" data-active='"+response.active+"' data-toggle='modal' data-target='#deleteModal' ><span class='glyphicon glyphicon-trash'></span></button></p></td>").appendTo('#responsesTable > tbody');
+}
+

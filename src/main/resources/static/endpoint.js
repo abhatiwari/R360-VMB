@@ -69,11 +69,13 @@ $(document).on("click", ".delete-Enpoint", function () {
 });
 
 
-$( document ).ready(function() {
-	
-	
+$( document ).ready(function() {	
 	setProjectsList();
 	setEndpointsList();
+	
+	var projectName = getCookie('projectName');
+	//$(".card-body").html("Project : " + projectName);
+	
 	//endpoint
 
 
@@ -144,6 +146,7 @@ $("#createProjectEndpoint").click( function() {
 	  success: function(endpoint) { 
 		  setEndpointInTable(endpoint);
 		  resetEndpointForm();
+		  $("#endpoints").append('<li id="endpoint'+endpoint.id+'"><a href="#" onclick="viewEndpointDetails('+endpoint.id+')">'+ endpoint.endPointName +'</a></li>');
 	  },
 	  dataType: 'json'
 	}); 

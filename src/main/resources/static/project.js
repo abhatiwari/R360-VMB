@@ -50,12 +50,13 @@ $("#createProject").click( function() {
 	  url: "/users/"+userId+"/projects",
 	  contentType : "application/json",
 	  data: JSON.stringify(data),
-	  success: function(data) { 
- 		  jsonOld = JSON.parse(data);
-		  console.log(jsonOld);
-		  $("#info").html(jsonOld.message);  
+	  success: function(project) { 
+ 		  //jsonOld = JSON.parse(project);
+		 // console.log(jsonOld);
+		 // $("#info").html(jsonOld.message);  
+		  $("#projects").append('<li id="project'+project.id+'"><a href="#" onclick="viewProject('+ project.id +', \''+ project.name +'\', '+ project.deployed +')">'+ project.name +'</a></li>');
 		 },
-	  dataType: 'text'
+	  dataType: 'json'
 	}); 
 });
 

@@ -45,7 +45,7 @@ public class ProjectController {
 		User user = userService.findById(userId);
 		System.out.println("user : " + user);
 		project.setUser(user);
-		return new ResponseEntity<>(projectService.save(project), HttpStatus.OK);
+		return new ResponseEntity<Project>(projectService.save(project), HttpStatus.OK);
 	}
 
 	@PutMapping(path = "projects/{project-id}")
