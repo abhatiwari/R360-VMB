@@ -59,7 +59,7 @@ public class ProjectController {
 		return new ResponseEntity<>(HttpStatus.OK);
 	}
 	
-	@PostMapping(path = "deploy/{project-id}")
+	/*@PostMapping(path = "deploy/{project-id}")
 	public ResponseEntity<String> deploy(@PathVariable("project-id") Long id) {
 		String msg = "";
 		boolean result = false;
@@ -80,6 +80,6 @@ public class ProjectController {
 		}
 		
 		return new ResponseEntity<>("{\"msg\":\""+msg+"\"}", HttpStatus.OK);
-	}
+	}*/
 
 }

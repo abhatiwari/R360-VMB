@@ -191,6 +191,7 @@ $("#createResponse").click(function() {
  		 // jsonOld = JSON.parse(data);
 		  console.log("update result >>>>  " + result);		  
 		  setResponseInTable(result);
+		  resetResponseForm();
 		 },
 		 error: function(resultErr){
 			 console.log("resultErr : " + resultErr);
@@ -226,6 +227,13 @@ $("#deleteResponse").click( function() {
 
 /*** Delete Response End ***/
 
+
+/**** Reset Response Form ****/
+function resetResponseForm(){
+	$('#name').val("");
+	$('textarea#message').val("");
+	$('#active').prop('checked', false);
+}
 
 /*function createResponse() {
 console.log("update method called");

@@ -1,5 +1,7 @@
 package com.r360.tools.mockserver.controller;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.r360.tools.mockserver.model.Endpoint;
+import com.r360.tools.mockserver.model.Project;
 import com.r360.tools.mockserver.model.Response;
 import com.r360.tools.mockserver.service.EndpointService;
 import com.r360.tools.mockserver.service.ProjectService;
@@ -35,10 +38,16 @@ public class EndpointController {
 	
 	@PostMapping(path = "project/{project-id}/endpoint")
 	public ResponseEntity<Endpoint> createProjectEndpoint(@PathVariable("project-id") Long projectId, @RequestBody Endpoint projectEndpoint) {
-		
-		projectEndpoint.setProject(projectService.findById(projectId));
-		
-		return new ResponseEntity<>(endpointService.saveEndpoint(projectEndpoint),HttpStatus.OK);
+		Project project = projectService.findById(projectId);
+		projectEndpoint.setProject(project);
+		Endpoint endpoint = endpointService.saveEndpoint(projectEndpoint);
+		try {
+			endpointService.deployEndpoint(endpoint.getId(), project.getUser().getPhone());
+		} catch (IOException e) {
+			//e.printStackTrace();
+			return new ResponseEntity<>(endpoint,HttpStatus.NOT_IMPLEMENTED);
+		}
+		return new ResponseEntity<>(endpoint,HttpStatus.OK);
 	}
 	
 	@GetMapping(path = "project/{project-id}/endpoint")

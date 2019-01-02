@@ -61,6 +61,31 @@ public class ProjectServiceImpl implements ProjectService {
 		
 		return result;
 	}
+	
+	
+	
+/*public Boolean deployEndpoint(Long endpointId) throws IOException {
+		
+		boolean result = true;
+		
+		//List<Endpoint> endpoints = endpointRepository.findByProjectId(projectId);
+		Project project = findById(en);
+		
+		for(Endpoint endpoint : endpoints) {
+			File srcFile = createSource(endpoint, project.getUser().getPhone());
+			if(!srcFile.exists()) {
+				result = false;
+			}
+			
+		}
+		
+		if(result) {
+			project.setDeployed(true);
+			projectRepository.save(project);
+		}
+		
+		return result;
+	}*/
 	/*
 	 * try {
 			generateAndDeploy(""+pro.getId());

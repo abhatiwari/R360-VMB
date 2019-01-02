@@ -44,6 +44,27 @@ $(document).on("click", ".open-Edit", function () {
 
 });
 
+
+$(document).on("click", ".delete-Response", function () {
+	var respActive= $(this).data('active');
+	if(respActive == true){
+    	$('#resp_Active').prop('checked', true);
+    }
+    else{
+    	$('#resp_Active').prop('checked', false);
+    }
+    var respId = $(this).data('id');
+    var respName = $(this).data('name');
+    var respMsg = $(this).data('message');
+    
+    //console.log("respActive >>> "+ respActive);
+    
+    $(".modal-body #del_Id").val( respId );
+    $(".modal-body #del_Name").val( respName );
+    $(".modal-body #del_Message").val( respMsg );
+    
+});
+
 $( document ).ready(function() {
 	
 	setProjectsList();
@@ -54,8 +75,8 @@ $( document ).ready(function() {
 	$("#project"+projectId).addClass("active");*/
 	
 	var endpointId = getCookie("endpointId");
-	$("#endpoint"+endpointId).addClass("active");
-	console.log("added active class to endpoint"+endpointId);
+	//$("#endpoint"+endpointId).addClass("active");
+	//console.log("added active class to endpoint"+endpointId);
 	
 	/* var userId = getCookie("userId");
 	 var projectId = getCookie("projectId");
@@ -151,14 +172,9 @@ $("#createResponse").click(function() {
 	 var endpointId = getCookie("endpointId");
 	 
 	var respName = $("input[name=name]").val();
-	var respMsg = $("textarea#message").val();
-//	;
-	
-	//console.log("active status :: " + $("#active").val());
-	
+	var respMsg = $("textarea#message").val();	
 	var respActive = $("#active").is(':checked');
-		
-	
+			
 	var url = "responses/create";
 	console.log("url ::: " + url);
 	
@@ -174,6 +190,8 @@ $("#createResponse").click(function() {
 	  success: function(result) { 
  		 // jsonOld = JSON.parse(data);
 		  console.log("update result >>>>  " + result);		  
+		  setResponseInTable(result);
+		  resetResponseForm();
 		 },
 		 error: function(resultErr){
 			 console.log("resultErr : " + resultErr);
@@ -181,9 +199,41 @@ $("#createResponse").click(function() {
 	  dataType: 'json'
 	});
 
-
-
 });
+
+
+
+
+/***  Delete Response Start ***/
+
+$("#deleteResponse").click( function() {
+	
+	var respId = $("#del_Id").val();
+	
+	$.ajax({
+		  type: "DELETE",
+		  url: "responses/"+respId,
+		  success: function(result) {
+			 //var result = JSON.parse(data);
+			 console.log("delete result : " + result);
+			 $("#deleteModal").modal("hide");
+		  },
+		  error: function(error) {
+			  console.log("error:: "+ error);
+		  },
+		  dataType: 'text'
+		}); 
+});
+
+/*** Delete Response End ***/
+
+
+/**** Reset Response Form ****/
+function resetResponseForm(){
+	$('#name').val("");
+	$('textarea#message').val("");
+	$('#active').prop('checked', false);
+}
 
 /*function createResponse() {
 console.log("update method called");

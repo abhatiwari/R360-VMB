@@ -51,6 +51,8 @@ $(document).on("click", ".run-Enpoint", function () {
     $(".modal-body #run_url").val( url );
     $(".modal-body #run_headers").val( headers );
     $(".modal-body #run_jsonBody").val( JSON.stringify(jsonBody) );
+    $(".modal-body #run_jsonBody").val( "" );
+
 
 });
 
@@ -107,15 +109,13 @@ $( document ).ready(function() {
 	}); */
 	
 	
-/**** ****/
+/**** Reset Endpoint Form ****/
 function resetEndpointForm(){
 	$('input[name=endPoint_name]').val("");
 	$('input[name=url]').val("");
 	$('input[name=headers]').val("");
 	$('textarea[name=endPoint_body]').val("");
 }
-	  
-	  
 
 
 /**********************Fetch Endpoint and show in table***************************/
@@ -198,7 +198,9 @@ $("#deleteEndpoint").click( function() {
 		  success: function(result) {
 			 //var result = JSON.parse(data);
 			 console.log("delete result : " + result);
-			 $("#deleteModal").modal("hide");
+			 var qqq = $(this).closest('.modal');
+			   $(qqq).modal('hide');
+			// $("#deleteModal").modal("hide");
 		  },
 		  error: function(error) {
 			  console.log("error:: "+ error);
@@ -318,15 +320,24 @@ function updateEndpointDetails(){
 	
 }
 
-
+/*
 function deleteEndpoint(endpointId){
 	//document.cookie = "endpointId="+ endpointId;
 	//location.href="responses.html";
-}
+}*/
 
 function generateURL(path){
 	
 	var userId = getCookie("userId");
-	var url = "http://localhost:8888/"+ userId + ".e"+ path;
+	var projectId = getCookie("projectId");
+	
+	var url = "http://10.80.2.231:8888/"+ userId + "/"+ projectId ;
+	if(path.startsWith("/")){
+		url = url + path;
+	}
+	else {
+		url = url + "/" + path;
+	}
+
 	return url;
 }
