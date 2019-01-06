@@ -4,23 +4,8 @@
  * 
  */
 
-/*function getCookie(cname) {
-	    var name = cname + "=";
-	   // console.log(document.cookie);
-	    var decodedCookie = decodeURIComponent(document.cookie);
-	    var ca = decodedCookie.split(';');
-	    for(var i = 0; i <ca.length; i++) {
-	        var c = ca[i];
-	        while (c.charAt(0) == ' ') {
-	            c = c.substring(1);
-	        }
-	        if (c.indexOf(name) == 0) {
-	            return c.substring(name.length, c.length);
-	        }
-	    }
-	    return "";
-	}*/
 
+//
 
 $(document).on("click", ".open-Edit", function () {
     var respId = $(this).data('id');
@@ -45,6 +30,16 @@ $(document).on("click", ".open-Edit", function () {
 });
 
 
+$(document).on("click", ".view-Msg", function () {
+    var respId = $(this).data('id');
+    var respName = $(this).data('name');
+    var respMsg = $(this).data('message');
+    var respActive= $(this).data('active');
+    $(".modal-body #view_Msg").val( respMsg );
+    
+});
+
+
 $(document).on("click", ".delete-Response", function () {
 	var respActive= $(this).data('active');
 	if(respActive == true){
@@ -66,103 +61,66 @@ $(document).on("click", ".delete-Response", function () {
 });
 
 $( document ).ready(function() {
-	
+    $("#success-alert").hide();
 	setProjectsList();
 	setEndpointsList();
 	setResponseList();
 	
-	/*var projectId = getCookie("projectId");
-	$("#project"+projectId).addClass("active");*/
-	
 	var endpointId = getCookie("endpointId");
-	//$("#endpoint"+endpointId).addClass("active");
-	//console.log("added active class to endpoint"+endpointId);
 	
-	/* var userId = getCookie("userId");
-	 var projectId = getCookie("projectId");
-	 var endpointId = getCookie("endpointId");
-
-	 $("#endpointId").val(endpointId);
-	 $("#projectId").val(projectId);
-	 $("#userId").val(userId);
-	 
-	 
-	  $.ajax({
-	  type: "GET",
-	  url: "endpoints/"+  endpointId +"/responses",
-	  contentType : "application/json",
-	  success: function(data) {
-		  $.each(data, function(i, response) {
-			 // console.log("response name :" + response.name);
-			  var checked = "";
-			  if(response.active==true){
-				  checked = "checked='checked'";
-			  }
-			  console.log("json parsed::: " + JSON.stringify(response.message));
-			    $('<tr>').html(
-			        "<td>" + response.name + "</td><td>" + response.message + "</td><td><input type='radio' name='radioActive' value='"+ response.id +"' "+ checked+"></td><td><p data-placement='top' data-toggle='tooltip' title='View'><button class='open-Edit btn btn-primary btn-xs' data-name='"+response.name+"' data-id='"+ response.id +"' data-message="+ JSON.stringify(response.message) +" data-active='"+response.active+"' data-toggle='modal' data-target='#edit' ><span class='glyphicon glyphicon-edit'></span></button></p></td>").appendTo('#responsesTable > tbody');
-			});
-		 },
-	  error: function(error) {
-		  console.log("error:: "+ error);
-	  },
-	  dataType: 'json'
-	}); */
-
 
 //**********************Fetch Endpoint and show in table***************************
-$("#updateActive").click( function() {
-	var endpointId = $('#endpointId').val();
-	var responseId = $("input[name='radioActive']:checked").val();
-	
-	var url = "endpoints/"+ endpointId +"/responses/" + responseId + "/activate";
-	console.log("url ::: " + url);
-
-	//var data = {"endPointName": endPointName  ,"url":url,"headers":headers ,"jsonBody": jsonBody };
-	 $.ajax({
-	  type: "PUT",
-	  url: url,
-	  contentType : "application/json",
-	  //data: "",
-	  success: function(data) { 
- 		 // jsonOld = JSON.parse(data);
-		  console.log("update result >>>>  " + data);
-		 // $("#info").html(jsonOld.message);
-		  
-		  
-	/*	  $.ajax({
-			  type: "GET",
-			  url: "project/1/endpoint",
-			  contentType : "application/json",
-			  //data: JSON.stringify(data),
-			  success: function(response) {
-				 //console.log("data:::::"+data);
-				  //console.log("endPointName:::::::::::"+data[1].endPointName);
-				  
-				  $.each(response, function(i, item) {
-					    $('<tr>').html(
-					        "<td>" + response[i].endPointName + "</td><td>" + response[i].headers + "</td><td>" + response[i].jsonBody + "</td>").appendTo('#datatable-buttons');
-					});
-				  
-				  var trHTML = '';
-				    for(var f=0;f<response.length;f++) {
-				    	alert(response[f]);
-				      trHTML += '<tr><td><strong>' + response[f]['endPointName']+'</strong></td><td><span>'+response[f]['headers'] +'</span></td><td>'+response[f]['jsonBody']+'</td><td>'+response[f]['url']+'</td></tr>';
-				     }
-				    $('#result').html(trHTML); 
-				    $( ".spin-grid" ).removeClass( "fa-spin" );
-				    
-				 },
-			  dataType: 'json'
-			});*/
-		  
-		 },
-		 error: function(resultErr){
-			 console.log("resultErr : " + resultErr);
-		 },
-	  dataType: 'text'
-	}); 
-});
+//$("#updateActive").click( function() {
+//	var endpointId = $('#endpointId').val();
+//	var responseId = $("input[name='radioActive']:checked").val();
+//	
+//	var url = "endpoints/"+ endpointId +"/responses/" + responseId + "/activate";
+//	console.log("url ::: " + url);
+//
+//	 $.ajax({
+//	  type: "PUT",
+//	  url: url,
+//	  contentType : "application/json",
+//	  //data: "",
+//	  success: function(data) { 
+// 		 // jsonOld = JSON.parse(data);
+//		  console.log("update result >>>>  " + data);
+//		 // $("#info").html(jsonOld.message);
+//		  
+//		  
+//	/*	  $.ajax({
+//			  type: "GET",
+//			  url: "project/1/endpoint",
+//			  contentType : "application/json",
+//			  //data: JSON.stringify(data),
+//			  success: function(response) {
+//				 //console.log("data:::::"+data);
+//				  //console.log("endPointName:::::::::::"+data[1].endPointName);
+//				  
+//				  $.each(response, function(i, item) {
+//					    $('<tr>').html(
+//					        "<td>" + response[i].endPointName + "</td><td>" + response[i].headers + "</td><td>" + response[i].jsonBody + "</td>").appendTo('#datatable-buttons');
+//					});
+//				  
+//				  var trHTML = '';
+//				    for(var f=0;f<response.length;f++) {
+//				    	alert(response[f]);
+//				      trHTML += '<tr><td><strong>' + response[f]['endPointName']+'</strong></td><td><span>'+response[f]['headers'] +'</span></td><td>'+response[f]['jsonBody']+'</td><td>'+response[f]['url']+'</td></tr>';
+//				     }
+//				    $('#result').html(trHTML); 
+//				    $( ".spin-grid" ).removeClass( "fa-spin" );
+//				    
+//				 },
+//			  dataType: 'json'
+//			});*/
+//		  
+//		 },
+//		 error: function(resultErr){
+//			 console.log("resultErr : " + resultErr);
+//		 },
+//	  dataType: 'text'
+//	}); 
+//});
 
 
 $("#createResponse").click(function() {
@@ -174,11 +132,14 @@ $("#createResponse").click(function() {
 	var respName = $("input[name=name]").val();
 	var respMsg = $("textarea#message").val();	
 	var respActive = $("#active").is(':checked');
+	
+	
+	var resp = respMsg.replace(/"/g, "'");
 			
 	var url = "responses/create";
 	console.log("url ::: " + url);
 	
-	var data = {"name": respName,"message":respMsg,"active":respActive ,"userId": userId, "endpointId": endpointId, "projectId": projectId  };
+	var data = {"name": respName,"message":resp,"active":respActive ,"userId": userId, "endpointId": endpointId, "projectId": projectId  };
 
 	console.log("data : " + JSON.stringify(data));
 	
@@ -299,7 +260,32 @@ function updateResponse() {
 		}); 
 	}
 
+function updateActive(){
+	var endpointId = $('#endpointId').val();
+	var responseId = $("input[name='radioActive']:checked").val();
+	
+	var url = "endpoints/"+ endpointId +"/responses/" + responseId + "/activate";
+	console.log("url ::: " + url);
 
+	 $.ajax({
+	  type: "PUT",
+	  url: url,
+	  contentType : "application/json",
+	  success: function(data) { 
+		  console.log("update result >>>>  " + data);
+		  // Add green tick code
+              $("#success-alert").fadeTo(2000, 500).slideUp(500, function(){
+            	  $("#success-alert").slideUp(500);
+              });   
+          
+		  
+		 },
+		 error: function(resultErr){
+			 console.log("resultErr : " + resultErr);
+		 },
+	  dataType: 'text'
+	}); 
+}
 
 
 //

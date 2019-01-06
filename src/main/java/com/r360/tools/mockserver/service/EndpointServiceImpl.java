@@ -56,7 +56,8 @@ public class EndpointServiceImpl implements EndpointService {
 private File createSource(Endpoint endpoint, String userId) throws IOException {
 		
     	String className = endpoint.getEndPointName() +userId + endpoint.getProject().getId();
-    	String path = "/" + userId + "/" + endpoint.getProject().getId();
+    	//String path = "/" + userId + "/" + endpoint.getProject().getId();
+    	String path = "/" + endpoint.getProject().getId();
     	if(endpoint.getUrl().startsWith("/")) {
     		path = path + endpoint.getUrl();
     	}

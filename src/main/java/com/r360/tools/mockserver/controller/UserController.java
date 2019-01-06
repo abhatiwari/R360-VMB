@@ -1,6 +1,10 @@
 package com.r360.tools.mockserver.controller;
 
+import javax.servlet.http.Cookie;
+import javax.servlet.http.HttpServletResponse;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -14,8 +18,14 @@ import com.r360.tools.mockserver.service.UserService;
 public class UserController {
 	
 	@Autowired
-	UserService userService;
-
+	UserService userService;	
+	
+	@Value("${app.host.port}")
+	 private String hostPort;
+	
+	@Value("${app.host.ip}")
+	 private String hostIp;
+	
 	@RequestMapping(value="/register-user", method = RequestMethod.POST)
 	@ResponseBody
 	public String register(@RequestBody User user) {
@@ -36,7 +46,7 @@ public class UserController {
 
 	@RequestMapping(value="/login", method = RequestMethod.POST)
 	@ResponseBody
-	public String login(@RequestBody User user) {
+	public String login(@RequestBody User user, HttpServletResponse response) {
 		
 		String result = userService.login(user);	
 		
@@ -47,6 +57,16 @@ public class UserController {
 		else {
 			status = 1;
 		}
+		
+		// create cookie and set it in response
+		Cookie ipCookie = new Cookie("hostIp", hostIp );
+		Cookie portCookie = new Cookie("hostPort", hostPort );
+
+		response.addCookie(ipCookie);
+		response.addCookie(portCookie);
+		
 		return "{\"message\":\""+ result +"\", \"status\":\"" + status + "\" }";
 	}
+	
+	
 }

@@ -184,10 +184,18 @@ body {
   }
   
  .brand img {
- 	height: 70px;
- 	padding: 7px 0px 7px 100px;
+ 	height: 60px;
+ 	padding: 7px 0px 7px 75px;
  }
-
+ 
+  .brand h3 {
+    position: relative;
+    display: inline-flex;
+    color: #fff;
+    margin-left: 650px;
+    vertical-align: middle;
+}
+ 
 .nav-side-menu ul .sub-menu ul .sub-line li.active,
 .nav-side-menu li .sub-menu li .sub-line li.active {
  /* color: #d19b3d;*/
@@ -275,10 +283,10 @@ body {
 <body>
 
 <header style="padding-bottom: 25px">
-<div class="brand"><!-- R360 MockServer -->
+<div class="brand">    
     <img src="logo.png" alt="Reward 360">
+    <h3> MockServer </h3>
 </div>
-
 </header>
 
 	<!-- <div>
@@ -296,6 +304,11 @@ body {
         <div class="menu-list">
   
             <ul id="menu-content" class="menu-content collapse out">
+            <li class="collapsed">
+                  <a href="project.html">
+                  <i class="fa fa-home fa-lg" aria-hidden="true"></i> Home
+                  </a>
+                </li>
                 <li data-toggle="collapse" data-target="#projects" class="collapsed">
                   <a href="#">
                   <i class="fa fa-briefcase fa-lg"></i> Projects <span class="arrow"></span>
@@ -311,13 +324,12 @@ body {
                     
                 </ul>
 
-
-                <!-- <li data-toggle="collapse" data-target="#responses" class="collapsed">
-                  <a href="#"><i class="fa fa-reply fa-lg"></i> Responses <span class="arrow"></span></a>
-                </li>  
-                <ul class="sub-menu collapse" id="responses">
-                  
-                </ul> -->
+				<li  data-toggle="collapse" data-target="#userAccount" class="collapsed">
+                  <a href="#" id="user" ></a>
+                </li>
+                <ul class="sub-menu collapse" id="userAccount"> 
+                <li id=""><i class="fas fa-sign-out-alt fa-lg"><a href="#" onclick="logOut()"> Logout </a></i></li>
+                </ul>
           </ul>
      </div>
 </div>
@@ -348,15 +360,15 @@ body {
 		<div class="form-group">
 		<label class="control-label">Url : </label>
 		<input type="text" placeholder="Endpoint Path or URL (eg. /getcities/2)" name="url" class="form-control"> 
+		<input type="hidden" placeholder="Headers" name="headers" class="form-control" value="method=POST"> 
 		</div>
-		<div class="form-group">
+		<!-- <div class="form-group">
 		<label class="control-label">Headers : </label>
-		<input type="text" placeholder="Headers" name="headers" class="form-control" value="method=POST"> 
-		</div>
-		<div class="form-group">
+		</div> -->
+		<!-- <div class="form-group">
 		<label class="control-label">Body : </label>
 		<textarea placeholder="Body" name="endPoint_body" class="form-control"></textarea>		
-		</div>
+		</div> -->
 		<button id="createProjectEndpoint" type="button" class="btn btn-primary"><span class="glyphicon glyphicon-ok-sign"></span>  Create</button>
 	</form>
 	</div>
@@ -378,8 +390,7 @@ body {
                    
                    <th>EndPoint Name</th>
                     <th>Path</th>
-                     <th>Headers</th>
-                      <th>View</th>
+                     <th>View</th>
                        <th>Full URL</th>
 						<th>Run</th>
                        <th>Delete</th>
@@ -398,7 +409,7 @@ body {
   Edit
 </button> -->
 
-<div class="modal fade" id="modalEdit" tabindex="-1" role="dialog" aria-labelledby="edit" aria-hidden="true">
+<!-- <div class="modal fade" id="modalEdit" tabindex="-1" role="dialog" aria-labelledby="edit" aria-hidden="true">
       <div class="modal-dialog">
     <div class="modal-content">
           <div class="modal-header">
@@ -430,10 +441,10 @@ body {
         <button type="button" class="btn btn-warning btn-lg" style="width: 100%;" onclick="updateEndpointDetails()"><span class="glyphicon glyphicon-ok-sign"></span> Update</button>
       </div>
         </div>
-    <!-- /.modal-content --> 
+    /.modal-content 
   </div>
-      <!-- /.modal-dialog --> 
-    </div>
+      /.modal-dialog 
+    </div> -->
 
 
 
@@ -504,13 +515,14 @@ body {
         </div>
         <div class="form-group">
 		<label class="form-label" for="modal_headers"> Headers</label>
-        <textarea rows="2" class="form-control" placeholder="" name="run_headers" readonly="readonly" id="run_headers" ></textarea>
-        </div>        
-        
+		<input class="form-control " type="hidden" name="run_headers" id="run_headers" readonly="readonly" placeholder="">
+<!--         <textarea rows="2" class="form-control" placeholder="" name="run_headers" readonly="readonly" id="run_headers" ></textarea>
+ -->        </div>        
+        <!-- 
         <div class="form-group">
         <label class="form-label" for="modal_jsonBody"> Json Body</label>
         <textarea rows="2" class="form-control" placeholder="" name="run_jsonBody" readonly="readonly" id="run_jsonBody"></textarea>
-        </div>
+        </div> -->
         <div>
          <div class="form-group">
         <label class="form-label" for="modal_response"> Response </label>

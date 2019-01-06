@@ -5,6 +5,7 @@
 
 $(document).ready(function() {
 
+clearProjectEndpoint();
 setProjectsList();
 
 $("#createProject").click(function() {
