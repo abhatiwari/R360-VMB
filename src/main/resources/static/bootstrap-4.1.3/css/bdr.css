@@ -1,0 +1,19 @@
+@charset "ISO-8859-1";
+
+.bdr{
+	height: 20px;
+	background-color: blue;
+}
+
+.bdr1{
+	height: 20px;
+	background-color: red;
+}
+.cbox{
+	border: 3px solid;
+	height: 500px;
+}
+.dbox{
+	height: 30px;
+	border: 2px solid blue;
+}

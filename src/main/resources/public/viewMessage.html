@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>VendorMessageBoard</title>
+<link rel='stylesheet' href='bootstrap-4.1.3/css/bootstrap.min.css'>
+<link rel='stylesheet' href='bootstrap-4.1.3/css/bdr.css'>
+<link rel='stylesheet' href='vmb.css'>
+<link href="navbar-fixed-side.css" rel="stylesheet" /> 
+</head>
+<body>
+	<div class="container-fluid">
+				
+		<div class="row">
+    <div class="col-md-2">
+      <nav class="navbar navbar-default navbar-fixed-side">
+        <!-- normal collapsible navbar markup -->
+        <div id="includedContent">
+        </div>
+        
+        
+      </nav>
+    </div>
+    <div class="col-md-10">
+      	<section id="tabs" class="project-tab">
+            <div class="container">
+                <div class="row">
+				    <div class="col-4">
+				      <label class="control-label"> Order No : </label>
+				      <input type="text" class="form-control" placeholder="" name="orderNo" id="orderNo" readonly="readonly">		
+				      <input type="hidden" placeholder="" name="msgId" id="msgId">
+				      		      
+				    </div>
+				    <div class="col-3">
+				    	<label class="control-label"> Mark as read: </label><br>
+						<input type="checkbox" class="" name="mark-read" id="mark-read" value="" onclick="markAsRead()">
+					</div>
+					<div class="col-2"> <button id="respond" onclick="respondMessage()">Respond </button></div>
+					 <div id="displayMsg" class="col-3"></div>
+				  </div>
+				 <div class="row">
+				  <div class="col">
+					<label class="control-label"> Subject : </label>
+				      <input type="text" class="form-control" placeholder="" name="subject" id="subject" readonly="readonly">
+				  </div>
+				  </div>
+				  <div class="row">
+					  <div class="col">
+						<label class="control-label"> Message : </label>
+					      <textarea rows="3"  class="form-control" placeholder="" name="message" id="message" readonly="readonly"></textarea>
+					  </div>
+ 					 
+               </div>
+               <div class="row">
+                	<label id="created-by" class="control-label"> </label>
+               </div>
+            </div>
+        </section>
+      	<section id="tabs" class="project-tab">
+      		<h4>Previous Messages</h4>
+      		<div class="container" id="messages">
+      		</div> 
+      	</section>
+    </div>
+  </div>
+</div>
+	<script type="text/javascript" src="bootstrap-4.1.3/js/jquery-3.3.1.js"></script>
+	<script type="text/javascript" src="bootstrap-4.1.3/js/bootstrap.min.js"></script>
+	<!-- <script type="text/javascript" src="jquery.min.js"></script> -->
+	<script type="text/javascript" src="common.js"></script>
+	<script type="text/javascript" src="viewMessage.js"></script>
+	<!-- <script type="text/javascript" src="common.js"></script> -->
+	
+	
+</body>
+</html>

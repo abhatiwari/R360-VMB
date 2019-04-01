@@ -1,4 +1,4 @@
-package com.r360.tools.mockserver;
+package com.r360.tools.vmb;
 
 import java.io.IOException;
 import org.junit.runner.RunWith;
@@ -14,12 +14,12 @@ import com.fasterxml.jackson.core.JsonParseException;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.r360.tools.mockserver.MockServerApplication;
+import com.r360.tools.vmb.VMBApplication;
 
 @RunWith(SpringJUnit4ClassRunner.class)
-@SpringBootTest(classes = MockServerApplication.class)
+@SpringBootTest(classes = VMBApplication.class)
 @WebAppConfiguration
-public abstract class MockServerApplicationTests {
+public abstract class VMBApplicationTests {
    protected MockMvc mvc;
    @Autowired
    WebApplicationContext webApplicationContext;

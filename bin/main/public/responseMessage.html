@@ -1,0 +1,79 @@
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Mock Server</title>
+<link rel='stylesheet' href='bootstrap-4.1.3/css/bootstrap.min.css'>
+<link rel='stylesheet' href='bootstrap-4.1.3/css/bdr.css'>
+</head>
+<body>
+
+	<div class="container-fluid">
+				
+		<div class="row">
+    <div class="col-md-2">
+      <nav class="navbar navbar-default navbar-fixed-side">
+        <!-- normal collapsible navbar markup -->
+        <div id="includedContent">
+        </div>
+      </nav>
+    </div>
+    <div class="col-md-10">
+      	<section id="tabs" class="project-tab">
+	<div class="container">
+				<div class="row">
+				    <div class="col-4">
+				      <label class="control-label"> Order No : </label>
+				      <input type="text" class="form-control" placeholder="" name="order_No" id="orderNo" readonly="readonly">
+				    </div>
+				    <div class="col-1"></div>
+				    <div class="col-5">
+				    	<label>Status</label>
+					       <select id="vendorthreadStatus" name="threadStatus" class="form-control">
+			               <option value = "1">IN_PROGRESS</option>
+			               <option value = "2">RESOLVED</option>
+			             </select>	
+					    <select id="agentThreadStatus" name="threadStatus" class="form-control">
+				               <option value = "1">OPEN</option>
+				               <option value = "2">CLOSED</option>
+				        </select>
+					</div>
+					<div class="col-2"></div>
+				  </div>
+				 <div class="row">
+				  <div class="col">
+					<label class="control-label"> Subject : </label>
+				      <input type="text" class="form-control" placeholder="" name="subject_name" id="subjectName" readonly="readonly">
+				      <input type="hidden" id="sendingUserId" placeholder="" name="sendingUserId" value="" class="form-control">
+					  <input type="hidden" id="vendorId" placeholder="" name="vendorId" value="" class="form-control">
+					  <input type="hidden" id="threadId" placeholder="threadId" name="threadId" value="" class="form-control">
+				  </div>
+				  </div>
+				  <div class="row">
+					  <div class="col">
+						<label class="control-label"> Message : </label>
+					      <textarea rows="3" maxlength="500" class="form-control" onkeyup="remainingCharacters(this.value)" placeholder="" name="message_description" id="messageDesc" ></textarea>
+					     <span id="chars">500</span> characters remaining
+					  </div>
+                </div>
+				<input type="hidden" placeholder="" name="msgId" id="msgId">
+				<input type="hidden" id="threadId" placeholder="threadId" name="threadId" value="" class="form-control"><br>
+			<button type="button" class="btn btn-primary btn-sm" id="response_message" name="save_value" value="Save">SUBMIT</button>
+		</div></br>
+       	</section>
+      	<section id="tabs" class="project-tab">
+      		<h4>Previous Messages</h4>
+      		<div class="container" id="messages">
+      		</div> 
+      	</section>
+    </div>
+  </div>
+</div>
+	<script type="text/javascript" src="bootstrap-4.1.3/js/jquery-3.3.1.js"></script>
+	<script type="text/javascript" src="bootstrap-4.1.3/js/bootstrap.min.js"></script>
+	<script type="text/javascript" src="common.js"></script>
+	<script type="text/javascript" src="responseMessage.js"></script>
+		
+	
+</body>
+</html>
+ 

@@ -21,11 +21,10 @@ buildscript {
 	}
 	dependencies {
 		classpath "org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}"
-		//classpath('com.github.ksoichiro:gradle-console-reporter:0.5.0')
 	}
 }
 
-group = 'com.r360.tools.mockserver'
+group = 'com.r360.tools.vmb'
 version = '0.0.1-SNAPSHOT'
 
 allprojects {
@@ -35,10 +34,8 @@ allprojects {
 	defaultTasks 'bootRun'
 
     apply plugin: 'java'
-   	//apply plugin: 'eclipse'
    	apply plugin: "io.spring.dependency-management"
 	apply plugin: 'org.springframework.boot'
-	//apply plugin: 'com.github.ksoichiro.console.reporter' 
 	
 	
 		
@@ -52,9 +49,9 @@ allprojects {
     
     jar {
     manifest {
-        attributes 'Main-Class': 'com.r360.tools.mockserver.MockServerApplication'
+        attributes 'Main-Class': 'com.r360.tools.vmb.VMBApplication'
     }
-    from { configurations.compile.collect { it.isDirectory() ? it : zipTree(it) } }
+    //from { configurations.compile.collect { it.isDirectory() ? it : zipTree(it) } }
 	}
     
     dependencies {
@@ -65,21 +62,22 @@ allprojects {
 	compile('com.fasterxml.jackson.core:jackson-core')
 	compile('org.codehaus.jackson:jackson-core-asl:1.9.2')
     compile('org.codehaus.jackson:jackson-mapper-asl:1.9.2')
-    compile("org.springframework.boot:spring-boot-starter-data-mongodb")
 	testCompile('org.springframework.boot:spring-boot-starter-aop')
-	testCompile('org.springframework.boot:spring-boot-starter-test')	
-	// 20 - Nov - 2018
+	testCompile('org.springframework.boot:spring-boot-starter-test')
+	compile('org.springframework.boot:spring-boot-starter-jdbc')	
     compile("org.springframework.boot:spring-boot-starter-actuator")
     testCompile("junit:junit")
-}
+    compile('org.springframework.boot:spring-boot-starter-mail')
+   	runtime('mysql:mysql-connector-java')
+   	compile ('mysql:mysql-connector-java')
+   	
+    
+	}
     
 }
 
 dependencies {
 	compile('org.springframework.boot:spring-boot-starter-data-jpa')
-		runtime('mysql:mysql-connector-java')
-	
+	runtime('mysql:mysql-connector-java')
 
 }
-
-

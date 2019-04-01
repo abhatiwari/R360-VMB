@@ -1,4 +1,4 @@
-package com.r360.tools.mockserver.exceptions;
+package com.r360.tools.vmb.exceptions;
 
 import java.util.AbstractMap;
 

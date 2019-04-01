@@ -19,175 +19,135 @@ function getCookie(cname) {
 	    return "";
 	}
 
-function viewProject(projectId, projectName ,deployed) {
- document.cookie = "projectId="+ projectId;	
- document.cookie = "projectName="+ projectName;	
- document.cookie = "deployed="+deployed;
- setTimeout(window.location.href="/endpoint.html", 4000);
-
+function setDateFormat(date){
+	
+	var dateTime = date.split("T");
+	var d = new Date(dateTime[0]);
+	var datePart = d.getDate() + "-" + (d.getMonth()+1) + "-" + d.getFullYear() ;
+	var timePart = dateTime[1].split(".")[0];
+	
+	return datePart + " "+  timePart;
 }
 
-function viewEndpointDetails(endpointId){
-	document.cookie = "endpointId="+ endpointId;
-	location.href="responses.html";
-}
+function displayMessages(index, message) {
+	
+	var user = getCookie("userId");
+	var userType = getCookie("userType");
+	var sender ;
 
-
-function setEndpointInTable(endpoint) {
-	var deployed = getCookie("deployed");
-	var disabled = "";
-	 if(deployed==null){
-		 //$("#deployProject").prop("disabled", false);
-		 disabled = "disabled";
+	var sendingUserId=user;
+	
+	if(message.direction == "VENDOR_TO_BANK") {
+		sender = message.vendorId;
 	}
-	 $('<tr>').html(
-		        "<td>" + endpoint.endPointName + "</td>" +
-		        "<td>" + endpoint.url + "</td>" +
-		        //"<td>" + endpoint.headers + "</td>" +
-		        "<td><p data-placement='top' data-toggle='tooltip' title='View'><button class='btn btn-primary btn-xs' data-id='"+endpoint.id+"' data-toggle='modal' data-target='#view' onclick='viewEndpointDetails("+endpoint.id+")'><span class='glyphicon glyphicon-eye-open'></span></button></p></td>" +
-		        //"<td><p data-placement='top' data-toggle='tooltip' title='Edit'><button class='open-Edit btn btn-primary btn-xs' data-id='"+endpoint.id+"' data-toggle='modal' data-target='#modalEdit' data-ename='"+endpoint.endPointName+"' data-url='"+endpoint.url+"' data-headers='"+ endpoint.headers +"' data-json='"+endpoint.jsonBody+"'><span class='glyphicon glyphicon-edit'></span></button></p></td>" +
-		        "<td>"+ generateURL(endpoint.url) + "</td>" +
-		        "<td><p data-placement='top' data-toggle='tooltip' title='Run'><button class='run-Enpoint btn btn-primary btn-xs' "+ disabled +" data-id='"+endpoint.id+"' data-toggle='modal' data-target='#runModal' data-ename='"+endpoint.endPointName+"' data-url='"+endpoint.url+"' data-headers='"+ endpoint.headers +"' data-json='"+endpoint.jsonBody+"' name='run_endpoint' ><span class='glyphicon glyphicon-play'></span></button></p></td>" +
-		        "<td><p data-placement='top' data-toggle='tooltip' title='Delete'><button class='delete-Enpoint btn btn-primary btn-xs' data-id='"+endpoint.id+"' data-name='"+endpoint.endPointName+"' data-url='"+endpoint.url+"' data-toggle='modal' data-target='#deleteModal' data-id='"+endpoint.id+"'><span class='glyphicon glyphicon-trash'></span></button></p></td>").appendTo('#endpointsTable > tbody');
+	else {
+		sender = message.sendingUserId;
+	}
+
+	var content = '<div class="row"><label class="col-1" style="text-align: right; margin-left:-40px">'+ ' #' + (index+1) +'</label><div  class="col-11"><textarea rows="2" class="form-control"  placeholder="" name="subject" id="subject" value="'+ message.messageBody + '" readonly="readonly">'+ message.messageBody + '</textarea><label class="control-label" style="font-size:small;">'+ sender + '@ ' + setDateFormat(message.sentTimestamp) + '</label></div></div>';
+	$("#messages").append(content);
 }
 
 
-
-
-function setProjectsList(){
+/*$("#save_message").click(function() 
+		{
 	
-	var userId = getCookie("userId");
-	var projectId = getCookie("projectId");
+			var user = getCookie("userId");
+			var userType = getCookie("userType");
+			//var url ;
+		
+			var sendingUserId=user;
+			
+			if(userType == "vendor") {
+				var sendingUserId=;
+				url = "/threads/"+user;
+			}
+			else {
+				url = "/agentthreads/" + user;
+			}
 	
-	setUser(userId);
 	
-	 $('input[name=projectId]').val(projectId);
-	 $('input[name=userId]').val(userId);
+			var orderNo = $('input[name=order_No]').val();
+			var subjectName = $('input[name=subject_name]').val();
+			var vendorId = $('input[name=vendor_id]').val();
+			var messageDescription = $('textarea[name=message_description]').val();
+			//var sendingUserId=sendingUserId;
+						
+			var message = {
+				"sendingUserId" : sendingUserId,
+				"orderNo" : orderNo,
+				"subject" : subjectName,
+				"messageBody" : messageDescription,
+				"vendorId": vendorId
+			};
+			
+			console.log("message  >>"+ message) 
+			
+			$.ajax({
+						type : "POST",
+						url : "/message/" + sendingUserId,
+						contentType : "application/json",
+						data : JSON.stringify(message),
+						success : function(result) {
+							
+							//showAlert("Message Created!");
+							location.href= "/messageBoard.html";
+							},
+						dataType : 'json'
+					});
+		});
+*/
 
-	 console.log("userId" + userId);
-	 $.ajax({
-		  type: "GET",
-		  url: "/users/"+userId+"/projects",
-		  contentType : "application/json",
-		  success: function(data) {
-			  console.log(data.length);
-				for (var i=0;  i<data.length ; i++){
-					console.log("setProjectsList ::: data :: " + data[i].name);
-					//$('#project_drop').append('<option value='+ data[i].id+'  id='+ data[i].id+'>'+ data[i].name +'</option>');
-					$("#projects").append('<li id="project'+data[i].id+'"><a href="#" onclick="viewProject('+ data[i].id +', \''+ data[i].name +'\','+ data[i].deployed +')">'+ data[i].name +'</a></li>');
-				}
-			 },
-		  dataType: 'json'
-		});	
-	 
-}
 
-function setEndpointsList(){
-	var projectId = getCookie("projectId");
-	 var userId = getCookie("userId");
-	 var deployed = getCookie("deployed");
 
-	 console.log("projectId" + projectId);
-	  $.ajax({
-	  type: "GET",
-	  url: "/project/"+projectId+"/endpoint",
-	  contentType : "application/json",
-	  success: function(data) {
-		  $.each(data, function(i, endpoint) {
-			  console.log("setEndpointsList ::: endpoint >>> " + endpoint);
-			  $("#endpoints").append('<li id="endpoint'+endpoint.id+'"><a href="#" onclick="viewEndpointDetails('+endpoint.id+')">'+ endpoint.endPointName +'</a></li>');
-			  
-			 var endpointTable =  $("#endpointsTable > tbody");
-			 
-			 if(endpointTable){
-				 setEndpointInTable(endpoint);
-			 }
-			 else{
-				 console.log("Not Endpoint html!! ");
-			 }
-			  $("#project"+projectId).addClass("active");
+$("#response_message").click(function() {
+	
+	var user = getCookie("userId");
+	var userType = getCookie("userType");
+	var direction ;
+	var threadStatus;
+
+	var sendingUserId=user;
+	
+	if(userType == "vendor") {
+		 direction = "VENDOR_TO_BANK";
+		 threadStatus = $("#vendorthreadStatus :selected").text();
+	}
+	else {
+		direction = "BANK_TO_VENDOR";
+		threadStatus = $("#agentThreadStatus :selected").text();
+	}
+	
+	var orderNo = $('input[name=order_No]').val();
+	var subjectName = $('input[name=subject_name]').val();
+	var messageDescription = $('textarea[name=message_description]').val();
+	var threadId = $('input[name=threadId]').val();
+	var sendingUserId = $('input[name=sendingUserId]').val();
+	var vendorId = $('input[name=vendorId]').val();	
+
+	var data = {
+		"vendorId" : vendorId,
+		"orderNo" : orderNo,
+		"subject" : subjectName,
+		"messageBody" : messageDescription,
+		"sendingUserId": sendingUserId,
+		"direction": direction,
+		"threadId":threadId
+		//"threadStatus":threadStatus
+	};
+	
+	console.log("datat : "  + JSON.stringify(data));
+	
+	$.ajax({
+				type : "POST",
+				url : "/responseMessage/" + threadId + "/"+ threadStatus,
+				contentType : "application/json",
+				data : JSON.stringify(data),
+				success : function(result) {
+					console.log("result : " + JSON.stringify(result));
+					location.href= "/messageBoard.html";
+					},
+				dataType : 'json'
 			});
-		 },
-	  error: function(error) {
-		  console.log("error:: "+ error);
-	  },
-	  dataType: 'json'
-	}); 
-	  
-}
+});
 
-
-/***** Set Responses *****/
-
-
-function setResponseList(){
-	 var userId = getCookie("userId");
-	 var projectId = getCookie("projectId");
-	 var endpointId = getCookie("endpointId");
-
-	 $("#endpointId").val(endpointId);
-	 $("#projectId").val(projectId);
-	 $("#userId").val(userId);
-	 
-	 
-	  $.ajax({
-	  type: "GET",
-	  url: "endpoints/"+  endpointId +"/responses",
-	  contentType : "application/json",
-	  success: function(data) {
-		  $.each(data, function(i, response) {
-			  setResponseInTable(response);
-			});
-		 },
-	  error: function(error) {
-		  console.log("error:: "+ error);
-	  },
-	  dataType: 'json'
-	}); 
-	
-}
-
-
-function setResponseInTable(response) {
-	var checked = "";
-	if(response.active==true){
-		  checked = "checked='checked'";
-	  }
-	 $('<tr>').html(
-		        "<td>" + response.name + "</td>" +
-		        "<td><p data-placement='top' data-toggle='tooltip' title='View Response'><button class='view-Msg btn btn-primary btn-xs' data-id="+response.id+" data-name='"+response.name+"' data-message="+ JSON.stringify(response.message) +" data-active='"+response.active+"' data-toggle='modal' data-target='#viewModal' ><span class='glyphicon glyphicon-eye-open'></span></button></p></td>" +
-		        "<td><input type='radio' name='radioActive' onclick='updateActive()' value='"+ response.id +"' "+ checked+"></td><td><p data-placement='top' data-toggle='tooltip' title='View'><button class='open-Edit btn btn-primary btn-xs' id="+response.id+" data-name='"+response.name+"' data-id='"+ response.id +"' data-message="+ JSON.stringify(response.message) +" data-active='"+response.active+"' data-toggle='modal' data-target='#edit' ><span class='glyphicon glyphicon-edit'></span></button></p></td>" +
-		        "<td><p data-placement='top' data-toggle='tooltip' title='Delete'><button class='delete-Response btn btn-primary btn-xs' data-id="+response.id+" data-name='"+response.name+"' data-message="+ JSON.stringify(response.message) +" data-active='"+response.active+"' data-toggle='modal' data-target='#deleteModal' ><span class='glyphicon glyphicon-trash'></span></button></p></td>").appendTo('#responsesTable > tbody');
-}
-
-
-function clearProjectEndpoint(){
-	console.log("clear projectendpoint called::");
-	deleteCookie('projectId');
-	deleteCookie('endpointId');
-}
-
-function deleteAllCookies() {
-    var cookies = document.cookie.split(";");
-
-    for (var i = 0; i < cookies.length; i++) {
-        var cookie = cookies[i];
-        var eqPos = cookie.indexOf("=");
-        var name = eqPos > -1 ? cookie.substr(0, eqPos) : cookie;
-        document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT";
-    }
-}
-
-function logOut(){
-	console.log("Logout called :: ");
-	deleteAllCookies();
-	setTimeout(window.location.href="/index.html", 5000);	
-}
-
-function deleteCookie(name) {
-    document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:01 GMT;';
-}
-
-function setUser(userId) {
-	$("#user").html("<i class='fas fa-user-circle fa-lg'></i>  " + userId +" !! <span class='arrow'></span> ");
-}
